@@ -1,0 +1,17 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import Hero from "../components/Hero.astro";
+import CtaBand from "../components/CtaBand.astro";
+---
+<DefaultLayout title="Work — Hence Co.">
+  <Hero
+    title="Selected work."
+    subtitle="Project case studies coming with Phase 3."
+    image="/placeholders/hero-work.jpg"
+  />
+  <section class="container" style="padding: var(--sp-7) var(--sp-3); text-align: center;">
+    <p style="color: var(--color-ink-muted);">Our full portfolio publishes shortly. In the meantime, tell us about yours.</p>
+    <a href="/contact" class="btn btn--ghost" style="margin-top: var(--sp-3);">Begin a Project</a>
+  </section>
+  <CtaBand />
+</DefaultLayout>
