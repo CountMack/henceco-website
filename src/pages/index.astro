@@ -1,9 +1,25 @@
 ---
 import DefaultLayout from "../layouts/DefaultLayout.astro";
+import Hero from "../components/Hero.astro";
+import FeaturedWork from "../components/FeaturedWork.astro";
+import ProcessTeaser from "../components/ProcessTeaser.astro";
+import AboutTeaser from "../components/AboutTeaser.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+// Placeholder featured projects — real data in Phase 3
+const featured = [
+  { title: "Manlius Farmhouse", scope: "Whole Home · Manlius, NY", image: "/placeholders/p1.jpg", href: "/work" },
+  { title: "Jamesville Kitchen", scope: "Kitchen · Jamesville, NY", image: "/placeholders/p2.jpg", href: "/work" },
+  { title: "Fayetteville Addition", scope: "Addition · Fayetteville, NY", image: "/placeholders/p3.jpg", href: "/work" },
+];
 ---
 <DefaultLayout title="Hence Co. — Design Build, Since 1998">
-  <section class="container" style="padding: var(--sp-7) 0;">
-    <h1>Hence Co.</h1>
-    <p>Layout scaffolding verified. Real hero arrives in Task 9.</p>
-  </section>
+  <Hero
+    title="Design-build for homes in Central New York."
+    subtitle="Thoughtful renovations and additions, delivered under one roof — since 1998."
+  />
+  <FeaturedWork projects={featured} />
+  <ProcessTeaser />
+  <AboutTeaser />
+  <CtaBand />
 </DefaultLayout>

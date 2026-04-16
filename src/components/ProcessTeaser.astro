@@ -1,0 +1,43 @@
+---
+const phases = [
+  { num: "01", name: "Concept", desc: "We start with listening — your routines, your constraints, the feel you want." },
+  { num: "02", name: "Preconstruction", desc: "Drawings, selections, and a detailed budget you can trust before we break ground." },
+  { num: "03", name: "Construction", desc: "One team, one schedule, one point of accountability from demo through punch list." },
+];
+---
+<section class="process-teaser">
+  <div class="container">
+    <hr class="rule-gold" />
+    <h2 class="reveal">How we work.</h2>
+    <div class="process-teaser__grid">
+      {phases.map(p => (
+        <article class="process-teaser__card reveal">
+          <span class="process-teaser__num">{p.num}</span>
+          <h3 class="process-teaser__name">{p.name}</h3>
+          <p>{p.desc}</p>
+        </article>
+      ))}
+    </div>
+    <a href="/process" class="btn btn--ghost">See the full process</a>
+  </div>
+</section>
+
+<style>
+.process-teaser {
+  background: var(--color-stone); padding: var(--sp-7) 0;
+}
+.process-teaser h2 { margin-top: var(--sp-3); margin-bottom: var(--sp-5); }
+.process-teaser__grid {
+  display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-bottom: var(--sp-5);
+}
+.process-teaser__num {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg); color: var(--color-gold);
+  letter-spacing: 0.08em;
+}
+.process-teaser__name {
+  font-size: var(--fs-lg); margin: var(--sp-1) 0 var(--sp-2);
+}
+</style>

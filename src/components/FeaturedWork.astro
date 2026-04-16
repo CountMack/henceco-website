@@ -1,0 +1,45 @@
+---
+interface Project { title: string; scope: string; image: string; href: string; }
+interface Props { projects: Project[]; }
+const { projects } = Astro.props;
+---
+<section class="featured container reveal">
+  <header class="featured__header">
+    <h2>Selected Work</h2>
+    <a href="/work" class="featured__more">See all projects →</a>
+  </header>
+  <div class="featured__grid">
+    {projects.map(p => (
+      <a href={p.href} class="featured__card">
+        <div class="featured__img" style={`background-image: url('${p.image}');`}></div>
+        <h3 class="featured__title">{p.title}</h3>
+        <p class="featured__scope">{p.scope}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+.featured { padding: var(--sp-7) var(--sp-3); }
+.featured__header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: var(--sp-4);
+}
+.featured__more { font-size: var(--fs-sm); color: var(--color-gold); }
+.featured__grid {
+  display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+.featured__card { display: block; }
+.featured__img {
+  aspect-ratio: 4/3; background-size: cover; background-position: center;
+  background-color: var(--color-stone);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.featured__card:hover .featured__img { transform: scale(1.02); }
+.featured__title { font-size: var(--fs-lg); margin-top: var(--sp-2); }
+.featured__scope {
+  font-size: var(--fs-sm); color: var(--color-ink-muted);
+  margin-top: 0.25rem;
+}
+</style>

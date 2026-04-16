@@ -1,0 +1,32 @@
+---
+interface Props { image?: string; }
+const { image = "/placeholders/about.jpg" } = Astro.props;
+---
+<section class="about-teaser container">
+  <div class="about-teaser__grid">
+    <div class="about-teaser__copy reveal">
+      <hr class="rule-gold" />
+      <h2>A family of builders, since 1998.</h2>
+      <p>For nearly three decades we've helped Central New York families shape homes around how they actually live. Design and build under one roof means fewer surprises, cleaner decisions, and a single team accountable from the first sketch to the last coat of paint.</p>
+      <a href="/about" class="btn btn--ghost">More about us</a>
+    </div>
+    <div class="about-teaser__img reveal" style={`background-image: url('${image}');`}></div>
+  </div>
+</section>
+
+<style>
+.about-teaser { padding: var(--sp-7) var(--sp-3); }
+.about-teaser__grid {
+  display: grid; gap: var(--sp-5);
+  grid-template-columns: 1fr 1fr; align-items: center;
+}
+.about-teaser__copy h2 { margin-top: var(--sp-3); margin-bottom: var(--sp-3); }
+.about-teaser__copy .btn { margin-top: var(--sp-3); }
+.about-teaser__img {
+  aspect-ratio: 4/5; background-size: cover; background-position: center;
+  background-color: var(--color-stone);
+}
+@media (max-width: 800px) {
+  .about-teaser__grid { grid-template-columns: 1fr; }
+}
+</style>
