@@ -1,0 +1,40 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import Hero from "../components/Hero.astro";
+import CtaBand from "../components/CtaBand.astro";
+---
+<DefaultLayout title="About — Hence Co.">
+  <Hero
+    title="Builders, designers, and neighbors."
+    subtitle="Family-run in DeWitt, NY since 1998."
+    image="/placeholders/hero-about.jpg"
+  />
+
+  <section class="container container--narrow" style="padding: var(--sp-7) var(--sp-3);">
+    <hr class="rule-gold" />
+    <h2 style="margin-top: var(--sp-3);">Our story.</h2>
+    <p>Hence Co. started in 1998 with a simple idea: that the best homes come from teams that handle design and construction together, under one roof. Nearly three decades and hundreds of projects later, we still believe it.</p>
+    <p>We're a small, hands-on team serving Central New York. Most of our work comes from past clients and the neighbors who saw what we built for them. That's the way we like it.</p>
+  </section>
+
+  <section style="background: var(--color-stone); padding: var(--sp-7) 0;">
+    <div class="container container--narrow">
+      <hr class="rule-gold" />
+      <h2 style="margin-top: var(--sp-3);">What we believe.</h2>
+      <p>Good homes are the result of clear decisions made early. We'd rather spend an extra month in planning than a surprise month in the field. We show you real budgets, not optimistic ones. We finish the punch list.</p>
+      <p>We build for the long haul — ours, and yours.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding: var(--sp-7) var(--sp-3);">
+    <hr class="rule-gold" />
+    <h2 style="margin-top: var(--sp-3); margin-bottom: var(--sp-4);">Service area & credentials.</h2>
+    <ul style="font-size: var(--fs-md); line-height: var(--lh-normal);">
+      <li>Serving DeWitt, Manlius, Fayetteville, Jamesville, and surrounding Central New York communities</li>
+      <li>Licensed &amp; insured in New York State</li>
+      <li>Member, [trade associations — fill in Phase 5]</li>
+    </ul>
+  </section>
+
+  <CtaBand />
+</DefaultLayout>
