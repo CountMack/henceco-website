@@ -1,0 +1,55 @@
+:root {
+  /* Palette — derived from new Hence Co. logo */
+  --color-ink: #1E2A3A;
+  --color-ink-muted: #3A4556;
+  --color-gold: #B89968;
+  --color-bg: #F6F3EC;
+  --color-stone: #E8E2D6;
+  --color-text: #2E2E2E;
+  --color-text-inverse: #F6F3EC;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.8125rem;   /* 13 */
+  --fs-sm: 0.9375rem;   /* 15 */
+  --fs-base: 1.0625rem; /* 17 */
+  --fs-md: 1.25rem;     /* 20 */
+  --fs-lg: 1.75rem;     /* 28 */
+  --fs-xl: 2.5rem;      /* 40 */
+  --fs-2xl: 3.75rem;    /* 60 */
+  --fs-3xl: 5rem;       /* 80 */
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-normal: 1.55;
+
+  /* Spacing — 8pt scale */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2rem;
+  --sp-5: 3rem;
+  --sp-6: 4rem;
+  --sp-7: 6rem;
+  --sp-8: 8rem;
+
+  /* Layout */
+  --content-max: 1240px;
+  --content-narrow: 780px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 360ms;
+  --dur-slow: 720ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-slow: 0ms;
+  }
+}
