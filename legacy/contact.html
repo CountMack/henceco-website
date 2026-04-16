@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Begin the Process — J. Hence &amp; Co.</title>
+  <meta name="description" content="Begin the process with J. Hence & Co. Share information about your home and renovation objectives.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loader" id="loader"><div class="loader-text">J. Hence &amp; Co.</div></div>
+  <div class="noise"><svg viewBox="0 0 512 512" preserveAspectRatio="none"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg></div>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo"><img src="logo.svg" alt="J. Hence &amp; Co. — Design/Build Contractors"></a>
+    <div class="nav-center">
+      <a href="index.html" data-hover>Home</a>
+      <a href="process.html" data-hover>Process</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-trigger" data-hover>Services <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-dropdown-menu">
+          <a href="whole-home-renovation.html">Whole Home Renovation</a>
+          <a href="residential-additions.html">Residential Additions</a>
+          <a href="kitchen-renovation.html">Kitchen Renovation</a>
+        </div>
+      </div>
+      <a href="portfolio.html" data-hover>Portfolio</a>
+      <a href="faqs.html" data-hover>FAQs</a>
+      <a href="about.html" data-hover>About</a>
+    </div>
+    <a href="contact.html" class="nav-cta-link" data-hover><span class="btn btn--primary">Begin the Process</span></a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="mob-link">Home</a>
+    <a href="process.html" class="mob-link">Process</a>
+    <a href="whole-home-renovation.html" class="mob-link">Whole Home</a>
+    <a href="residential-additions.html" class="mob-link">Additions</a>
+    <a href="kitchen-renovation.html" class="mob-link">Kitchen</a>
+    <a href="portfolio.html" class="mob-link">Portfolio</a>
+    <a href="faqs.html" class="mob-link">FAQs</a>
+    <a href="about.html" class="mob-link">About</a>
+    <a href="contact.html" class="mob-link">Begin the Process</a>
+  </div>
+
+  <section class="hero-inner">
+    <div class="hero-content">
+      <div class="eyebrow" style="margin-bottom:1.5rem; opacity:0; transform:translateY(16px); animation:fadeUp .8s .2s var(--ease) forwards;">Contact</div>
+      <h1>Begin the Process</h1>
+      <p class="hero-lead">
+        Every project begins with a conversation. If you are considering a residential renovation
+        or addition in Central New York, we invite you to share information about your home and objectives.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-block" style="margin-bottom:3rem;">
+        <p class="reveal highlight">
+          Our initial review helps determine alignment, feasibility, and appropriate next steps
+          before deeper planning begins.
+        </p>
+      </div>
+
+      <form class="form-grid reveal reveal-d1" id="contactForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="Email address">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Phone number">
+        </div>
+        <div class="form-group">
+          <label for="address">Property Address / Town</label>
+          <input type="text" id="address" name="address" placeholder="Property address or town">
+        </div>
+        <div class="form-group">
+          <label for="project-type">Project Type</label>
+          <select id="project-type" name="project-type" required>
+            <option value="" disabled selected>Select project type</option>
+            <option value="whole-home">Whole Home Renovation</option>
+            <option value="additions">Residential Additions</option>
+            <option value="kitchen">Kitchen Renovation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="timeline">Estimated Timeline</label>
+          <input type="text" id="timeline" name="timeline" placeholder="When are you looking to begin?">
+        </div>
+        <div class="form-group">
+          <label for="budget">Budget Range</label>
+          <select id="budget" name="budget">
+            <option value="" disabled selected>Select budget range</option>
+            <option value="under-100k">Under $100,000</option>
+            <option value="100-250k">$100,000 &ndash; $250,000</option>
+            <option value="250-500k">$250,000 &ndash; $500,000</option>
+            <option value="500k-plus">$500,000+</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="referral">How did you hear about us?</label>
+          <input type="text" id="referral" name="referral" placeholder="Referral, search, etc.">
+        </div>
+        <div class="form-group form-group--full">
+          <label for="description">Project Description</label>
+          <textarea id="description" name="description" placeholder="Tell us about your project &mdash; goals, scope, current condition of the home, and any other relevant details."></textarea>
+        </div>
+        <div class="form-group form-group--full">
+          <button type="submit" class="btn btn--primary" data-hover>
+            Submit Inquiry
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-tagline">Craftsmanship in Every Detail.</p>
+          <a href="contact.html" class="btn btn--primary" data-hover>
+            Begin the Process
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navigate</h4>
+            <a href="about.html">About</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="process.html">Process</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="contact.html">Begin the Process</a>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Services</h4>
+            <a href="whole-home-renovation.html">Whole Home Renovations</a>
+            <a href="kitchen-renovation.html">Kitchen Renovations</a>
+            <a href="residential-additions.html">Residential Additions</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">&copy; 2026 J. Hence &amp; Co. All rights reserved.</div>
+        <button class="footer-back-top" id="backToTop" aria-label="Back to top" data-hover>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          Back to Top
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
