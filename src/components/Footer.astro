@@ -1,0 +1,82 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <h3 class="site-footer__tagline">Craftsmanship in every detail.</h3>
+      <a href="/contact" class="btn btn--ghost btn--ghost-inverse">Begin a Project</a>
+    </div>
+    <div class="site-footer__cols">
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/process">Process</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/work?type=whole-home">Whole Home</a></li>
+          <li><a href="/work?type=kitchen">Kitchen</a></li>
+          <li><a href="/work?type=addition">Addition</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li>DeWitt, NY</li>
+          <li>Since 1998</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="container site-footer__meta">
+    <span>© {year} Hence Co.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+  padding: var(--sp-7) 0 var(--sp-4);
+  margin-top: var(--sp-8);
+}
+.site-footer h3, .site-footer h4 { color: var(--color-text-inverse); }
+.site-footer__inner {
+  display: grid; gap: var(--sp-6);
+  grid-template-columns: 1fr 2fr;
+}
+.site-footer__tagline {
+  font-size: var(--fs-xl); max-width: 20ch; margin-bottom: var(--sp-3);
+}
+.site-footer__cols {
+  display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(3, 1fr);
+}
+.site-footer__cols h4 {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--color-gold); margin-bottom: var(--sp-2);
+}
+.site-footer__cols li { padding: 0.25rem 0; font-size: var(--fs-sm); }
+.site-footer__cols a { transition: color var(--dur-fast) var(--ease-out); }
+.site-footer__cols a:hover { color: var(--color-gold); }
+.site-footer__meta {
+  display: flex; justify-content: space-between;
+  margin-top: var(--sp-5); padding-top: var(--sp-3);
+  border-top: 1px solid color-mix(in srgb, var(--color-text-inverse) 15%, transparent);
+  font-size: var(--fs-xs); letter-spacing: 0.04em;
+}
+.btn--ghost-inverse { border-color: var(--color-gold); color: var(--color-gold); }
+.btn--ghost-inverse:hover { background: var(--color-gold); color: var(--color-ink); }
+@media (max-width: 900px) {
+  .site-footer__inner { grid-template-columns: 1fr; }
+  .site-footer__cols { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
