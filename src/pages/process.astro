@@ -1,0 +1,82 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import Hero from "../components/Hero.astro";
+import FAQ from "../components/FAQ.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const phases = [
+  {
+    num: "01",
+    name: "Concept",
+    body: "We begin with conversation — understanding how you live, what's working, what isn't, and what you want more of. Early sketches, rough budgets, and feasibility checks give shape to the idea before we commit to drawings.",
+    image: "/placeholders/phase1.jpg",
+  },
+  {
+    num: "02",
+    name: "Preconstruction",
+    body: "Detailed drawings, material selections, and trade pricing come together into a contract you can trust. We work through every decision before crews show up, so surprises in the field are rare and minor.",
+    image: "/placeholders/phase2.jpg",
+  },
+  {
+    num: "03",
+    name: "Construction",
+    body: "One superintendent, one schedule, one point of accountability. Weekly updates, clean sites, and the same team start to finish. We're not done until the punch list is done.",
+    image: "/placeholders/phase3.jpg",
+  },
+];
+
+const faqs = [
+  { q: "How do I budget for a renovation?", a: "We help you set a realistic number early in Concept, built from actual line-item pricing rather than rules of thumb. Most whole-home renovations in our market start around a meaningful investment and scale with scope and finish level." },
+  { q: "How long does a typical project take?", a: "A kitchen runs 8–14 weeks on site. A whole-home renovation typically runs 6–12 months including design and preconstruction. Additions fall between. We give you a real schedule before contract." },
+  { q: "Do we need to move out?", a: "Sometimes. For whole-home projects, yes — we'll help you plan around it. For kitchens and additions, usually not; we phase the work to keep you comfortable." },
+  { q: "How do we get started?", a: "Begin a project through our contact form. We'll schedule a conversation, visit the home, and decide together whether there's a fit before any money changes hands." },
+];
+---
+<DefaultLayout title="Our Process — Hence Co.">
+  <Hero
+    title="A clear path from idea to home."
+    subtitle="Three phases, one team, no surprises."
+    image="/placeholders/hero-process.jpg"
+  />
+  {phases.map((phase, i) => (
+    <section class={`phase ${i % 2 ? "phase--reverse" : ""}`}>
+      <div class="container phase__grid">
+        <div class="phase__copy reveal">
+          <span class="phase__num">{phase.num}</span>
+          <h2>{phase.name}</h2>
+          <p>{phase.body}</p>
+        </div>
+        <div class="phase__img reveal" style={`background-image: url('${phase.image}');`}></div>
+      </div>
+    </section>
+  ))}
+  <section class="container container--narrow" style="padding: var(--sp-7) var(--sp-3);">
+    <hr class="rule-gold" />
+    <h2 style="margin-top: var(--sp-3); margin-bottom: var(--sp-4);">Questions we hear often.</h2>
+    <FAQ items={faqs} />
+  </section>
+  <CtaBand />
+</DefaultLayout>
+
+<style>
+.phase { padding: var(--sp-7) 0; }
+.phase:nth-child(even) { background: var(--color-stone); }
+.phase__grid {
+  display: grid; gap: var(--sp-5);
+  grid-template-columns: 1fr 1fr; align-items: center;
+}
+.phase--reverse .phase__grid > :first-child { order: 2; }
+.phase__num {
+  font-family: var(--font-display); font-size: var(--fs-lg);
+  color: var(--color-gold); letter-spacing: 0.08em;
+}
+.phase__copy h2 { margin: var(--sp-1) 0 var(--sp-3); }
+.phase__img {
+  aspect-ratio: 4/3; background-size: cover; background-position: center;
+  background-color: var(--color-stone);
+}
+@media (max-width: 800px) {
+  .phase__grid { grid-template-columns: 1fr; }
+  .phase--reverse .phase__grid > :first-child { order: 0; }
+}
+</style>

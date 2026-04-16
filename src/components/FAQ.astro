@@ -1,0 +1,45 @@
+---
+interface Item { q: string; a: string; }
+interface Props { items: Item[]; }
+const { items } = Astro.props;
+---
+<section class="faq">
+  {items.map(item => (
+    <details class="faq__item">
+      <summary>{item.q}</summary>
+      <div class="faq__answer"><p>{item.a}</p></div>
+    </details>
+  ))}
+</section>
+
+<style>
+.faq__item {
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  padding: var(--sp-3) 0;
+}
+.faq__item:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+.faq__item summary {
+  cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-size: var(--fs-md);
+  color: var(--color-ink);
+  display: flex; justify-content: space-between; gap: var(--sp-3);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "+"; color: var(--color-gold); font-size: var(--fs-lg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.faq__item[open] summary::after { content: "–"; }
+.faq__answer { padding-top: var(--sp-2); color: var(--color-ink-muted); }
+</style>
+
+<script>
+  const items = document.querySelectorAll<HTMLDetailsElement>(".faq__item");
+  items.forEach(item => {
+    item.addEventListener("toggle", () => {
+      if (item.open) items.forEach(other => { if (other !== item) other.open = false; });
+    });
+  });
+</script>
