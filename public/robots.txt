@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://henceco.com/sitemap-index.xml
