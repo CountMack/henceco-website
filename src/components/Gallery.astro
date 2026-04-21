@@ -29,7 +29,7 @@ const { images } = Astro.props;
   <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous image">&larr;</button>
   <figure class="lightbox__figure">
     <img class="lightbox__image" data-lightbox-image alt="" />
-    <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+    <figcaption class="lightbox__caption" data-lightbox-caption aria-live="polite" aria-atomic="true"></figcaption>
   </figure>
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next image">&rarr;</button>
 </div>
@@ -41,6 +41,7 @@ const { images } = Astro.props;
   const thumbs = document.querySelectorAll("[data-gallery-index]");
   let current = 0;
   let touchStartX = 0;
+  let lastFocus = null;
 
   function show(i) {
     current = (i + images.length) % images.length;
@@ -49,15 +50,19 @@ const { images } = Astro.props;
     capEl.textContent = images[current].alt;
   }
   function open(i) {
+    lastFocus = document.activeElement;
     show(i);
     overlay.hidden = false;
     overlay.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    overlay.querySelector("[data-lightbox-close]").focus();
   }
   function close() {
     overlay.hidden = true;
     overlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    lastFocus?.focus();
+    lastFocus = null;
   }
 
   thumbs.forEach(btn => {
@@ -162,5 +167,10 @@ const { images } = Astro.props;
 .lightbox__close:focus-visible, .lightbox__nav:focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__thumb img { transition: none; }
+  .gallery__thumb:hover img { transform: none; }
 }
 </style>
