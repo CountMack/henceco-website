@@ -878,7 +878,7 @@ git commit -m "feat(work): BeforeAfter component for optional pair comparisons"
 
 ```astro
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import DefaultLayout from "../../layouts/DefaultLayout.astro";
 import ProjectHero from "../../components/ProjectHero.astro";
 import CenteredText from "../../components/CenteredText.astro";
@@ -896,7 +896,7 @@ export async function getStaticPaths() {
 
 interface Props { project: CollectionEntry<"work"> }
 const { project } = Astro.props;
-const { Content } = await project.render();
+const { Content } = await render(project);
 const d = project.data;
 ---
 <DefaultLayout title={`${d.title} — Hence Co.`} description={d.metaDescription ?? d.intro}>
