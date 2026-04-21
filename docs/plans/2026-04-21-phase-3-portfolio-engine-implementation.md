@@ -265,7 +265,7 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, category, locale, heroImage, heroAlt } = project.data;
-const href = `/work/${project.slug}/`;
+const href = `/work/${project.id}/`;
 ---
 <a class="project-card" href={href} aria-label={`${title} — ${locale}`}>
   <figure class="project-card__media">
@@ -889,7 +889,7 @@ import NavyBreak from "../../components/NavyBreak.astro";
 export async function getStaticPaths() {
   const projects = await getCollection("work");
   return projects.map(project => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: { project },
   }));
 }
@@ -981,7 +981,7 @@ interface Props {
 
 const { project } = Astro.props;
 const d = project.data;
-const href = `/work/${project.slug}/`;
+const href = `/work/${project.id}/`;
 ---
 <section class="case-study">
   <div class="case-study__image">
