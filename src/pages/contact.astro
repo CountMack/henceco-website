@@ -4,64 +4,68 @@ import Hero from "../components/Hero.astro";
 ---
 <DefaultLayout title="Begin a Project — Hence Co.">
   <Hero
+    variant="page"
+    eyebrow="Get in Touch"
     title="Tell us about your home."
     subtitle="We reply within two business days."
     image="/placeholders/hero-contact.jpg"
   />
 
-  <section class="container container--narrow" style="padding: var(--sp-7) var(--sp-3);">
-    <form
-      class="contact-form"
-      action="https://formspree.io/f/mlgprkbg"
-      method="POST"
-    >
-      <div class="field-grid">
-        <label class="field"><span>Name</span><input name="name" required /></label>
-        <label class="field"><span>Email</span><input name="email" type="email" required /></label>
-        <label class="field"><span>Phone</span><input name="phone" type="tel" /></label>
-        <label class="field"><span>Project address</span><input name="address" /></label>
-        <label class="field">
-          <span>Project type</span>
-          <select name="project_type">
-            <option value="">Select…</option>
-            <option>Kitchen</option>
-            <option>Whole home</option>
-            <option>Addition</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Timeline</span>
-          <select name="timeline">
-            <option value="">Select…</option>
-            <option>Exploring</option>
-            <option>Within 6 months</option>
-            <option>6–12 months</option>
-            <option>12+ months</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Budget range</span>
-          <select name="budget">
-            <option value="">Select…</option>
-            <option>Under $100K</option>
-            <option>$100K–$250K</option>
-            <option>$250K–$500K</option>
-            <option>$500K–$1M</option>
-            <option>$1M+</option>
-          </select>
-        </label>
-        <label class="field"><span>How did you hear about us?</span><input name="referral" /></label>
-        <label class="field field--full">
-          <span>Tell us about the project</span>
-          <textarea name="description" rows="6"></textarea>
-        </label>
-      </div>
-      <button type="submit" class="btn btn--primary">Send inquiry</button>
-    </form>
+  <section class="contact-section">
+    <div class="container container--narrow">
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/mlgprkbg"
+        method="POST"
+      >
+        <div class="field-grid">
+          <label class="field"><span class="eyebrow">Name</span><input name="name" required /></label>
+          <label class="field"><span class="eyebrow">Email</span><input name="email" type="email" required /></label>
+          <label class="field"><span class="eyebrow">Phone</span><input name="phone" type="tel" /></label>
+          <label class="field"><span class="eyebrow">Project address</span><input name="address" /></label>
+          <label class="field">
+            <span class="eyebrow">Project type</span>
+            <select name="project_type">
+              <option value="">Select…</option>
+              <option>Kitchen</option>
+              <option>Whole home</option>
+              <option>Addition</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="eyebrow">Timeline</span>
+            <select name="timeline">
+              <option value="">Select…</option>
+              <option>Exploring</option>
+              <option>Within 6 months</option>
+              <option>6–12 months</option>
+              <option>12+ months</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="eyebrow">Budget range</span>
+            <select name="budget">
+              <option value="">Select…</option>
+              <option>Under $100K</option>
+              <option>$100K–$250K</option>
+              <option>$250K–$500K</option>
+              <option>$500K–$1M</option>
+              <option>$1M+</option>
+            </select>
+          </label>
+          <label class="field"><span class="eyebrow">How did you hear about us?</span><input name="referral" /></label>
+          <label class="field field--full">
+            <span class="eyebrow">Tell us about the project</span>
+            <textarea name="description" rows="6"></textarea>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary">Send inquiry</button>
+      </form>
+    </div>
   </section>
 
-  <section style="background: var(--color-stone); padding: var(--sp-6) 0;">
+  <section class="contact-meta">
     <div class="container container--narrow contact-details">
       <div><strong>Studio</strong><br />DeWitt, NY</div>
       <div><strong>Email</strong><br /><a href="mailto:hello@henceco.com">hello@henceco.com</a></div>
@@ -71,27 +75,35 @@ import Hero from "../components/Hero.astro";
 </DefaultLayout>
 
 <style>
-.contact-form { display: grid; gap: var(--sp-3); }
+.contact-section { padding: var(--sp-section) 0; }
+.contact-form { display: grid; gap: var(--sp-4); }
 .field-grid {
   display: grid; gap: var(--sp-3);
   grid-template-columns: 1fr 1fr;
 }
-.field { display: flex; flex-direction: column; gap: 0.375rem; }
-.field span {
-  font-size: var(--fs-xs); letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--color-ink-muted);
+.field { display: flex; flex-direction: column; gap: 0.5rem; }
+.field .eyebrow {
+  /* Uses global .eyebrow utility (Cinzel caps) */
+  color: var(--color-ink-muted);
 }
 .field input, .field select, .field textarea {
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
   border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
-  background: var(--color-bg); border-radius: 0;
+  background: var(--color-paper, #FBF8F0);
+  border-radius: 0;
+  font-family: var(--font-body);
   font-size: var(--fs-base);
-  transition: border-color var(--dur-fast) var(--ease-out);
+  color: var(--color-ink);
+  transition: border-color var(--dur-fast) var(--ease-out), outline-color var(--dur-fast) var(--ease-out);
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-color: var(--color-gold);
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-color: var(--color-ink);
 }
 .field--full { grid-column: 1 / -1; }
+
+.contact-meta { background: var(--color-stone); padding: var(--sp-6) 0; }
 .contact-details {
   display: grid; gap: var(--sp-3);
   grid-template-columns: repeat(3, 1fr);
