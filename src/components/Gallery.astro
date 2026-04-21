@@ -1,0 +1,166 @@
+---
+interface Image {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  images: Image[];
+}
+
+const { images } = Astro.props;
+---
+<section class="gallery">
+  <div class="container">
+    <ul class="gallery__grid">
+      {images.map((img, i) => (
+        <li class="gallery__item">
+          <button class="gallery__thumb" type="button" data-gallery-index={i}>
+            <img src={img.src} alt={img.alt} loading="lazy" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<div class="lightbox" data-lightbox hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project gallery viewer">
+  <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close gallery">&times;</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous image">&larr;</button>
+  <figure class="lightbox__figure">
+    <img class="lightbox__image" data-lightbox-image alt="" />
+    <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next image">&rarr;</button>
+</div>
+
+<script define:vars={{ images }}>
+  const overlay = document.querySelector("[data-lightbox]");
+  const imgEl = overlay.querySelector("[data-lightbox-image]");
+  const capEl = overlay.querySelector("[data-lightbox-caption]");
+  const thumbs = document.querySelectorAll("[data-gallery-index]");
+  let current = 0;
+  let touchStartX = 0;
+
+  function show(i) {
+    current = (i + images.length) % images.length;
+    imgEl.src = images[current].src;
+    imgEl.alt = images[current].alt;
+    capEl.textContent = images[current].alt;
+  }
+  function open(i) {
+    show(i);
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function close() {
+    overlay.hidden = true;
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  thumbs.forEach(btn => {
+    btn.addEventListener("click", () => open(Number(btn.dataset.galleryIndex)));
+  });
+  overlay.querySelector("[data-lightbox-close]").addEventListener("click", close);
+  overlay.querySelector("[data-lightbox-prev]").addEventListener("click", () => show(current - 1));
+  overlay.querySelector("[data-lightbox-next]").addEventListener("click", () => show(current + 1));
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener("keydown", e => {
+    if (overlay.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  overlay.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  overlay.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+.gallery { padding: var(--sp-section) 0; background: var(--color-bg); }
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.gallery__item { display: block; }
+.gallery__thumb {
+  all: unset;
+  display: block;
+  cursor: zoom-in;
+  width: 100%;
+  overflow: hidden;
+}
+.gallery__thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 500ms var(--ease-out);
+}
+.gallery__thumb:hover img { transform: scale(1.03); }
+.gallery__thumb:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+
+@media (max-width: 700px) {
+  .gallery__grid { grid-template-columns: 1fr; }
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 42, 58, 0.96);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+}
+.lightbox[hidden] { display: none; }
+.lightbox__figure {
+  margin: 0;
+  max-width: min(1400px, 92vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: center;
+}
+.lightbox__image {
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  display: block;
+}
+.lightbox__caption {
+  color: var(--color-text-inverse);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  opacity: 0.85;
+  text-align: center;
+}
+.lightbox__close, .lightbox__nav {
+  all: unset;
+  position: absolute;
+  color: var(--color-text-inverse);
+  font-size: 2rem;
+  cursor: pointer;
+  padding: var(--sp-2) var(--sp-3);
+  line-height: 1;
+}
+.lightbox__close { top: var(--sp-3); right: var(--sp-3); font-size: 2.5rem; }
+.lightbox__nav--prev { left: var(--sp-3); top: 50%; transform: translateY(-50%); }
+.lightbox__nav--next { right: var(--sp-3); top: 50%; transform: translateY(-50%); }
+.lightbox__close:hover, .lightbox__nav:hover { color: var(--color-gold); }
+.lightbox__close:focus-visible, .lightbox__nav:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+</style>
