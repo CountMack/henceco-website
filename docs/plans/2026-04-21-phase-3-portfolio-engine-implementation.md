@@ -312,7 +312,7 @@ const href = `/work/${project.slug}/`;
   gap: var(--sp-1);
 }
 .project-card__eyebrow {
-  font-family: var(--font-display-label);
+  font-family: var(--font-label);
   font-size: var(--fs-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -529,7 +529,7 @@ if (scope) metaParts.push(scope);
   gap: var(--sp-2);
 }
 .project-hero__eyebrow {
-  font-family: var(--font-display-label);
+  font-family: var(--font-label);
   font-size: var(--fs-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -833,7 +833,7 @@ const { pairs } = Astro.props;
 .before-after__side { margin: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
 .before-after__side img { width: 100%; height: auto; display: block; }
 .before-after__label {
-  font-family: var(--font-display-label);
+  font-family: var(--font-label);
   font-size: var(--fs-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1015,7 +1015,7 @@ const href = `/work/${project.slug}/`;
 .case-study__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .case-study__content { display: flex; flex-direction: column; gap: var(--sp-3); max-width: 520px; }
 .case-study__eyebrow {
-  font-family: var(--font-display-label);
+  font-family: var(--font-label);
   font-size: var(--fs-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1061,7 +1061,7 @@ const href = `/work/${project.slug}/`;
   color: var(--color-ink-muted);
 }
 .case-study__cta {
-  font-family: var(--font-display-label);
+  font-family: var(--font-label);
   font-size: var(--fs-sm);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1204,7 +1204,7 @@ const phases = [
 }
 .featured-strip__more { margin: var(--sp-5) 0 0; text-align: right; }
 .featured-strip__more a {
-  font-family: var(--font-display-label);
+  font-family: var(--font-label);
   font-size: var(--fs-sm);
   letter-spacing: 0.16em;
   text-transform: uppercase;

@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"work">;
+}
+
+const { project } = Astro.props;
+const { title, category, locale, heroImage, heroAlt } = project.data;
+const href = `/work/${project.slug}/`;
+---
+<a class="project-card" href={href} aria-label={`${title} — ${locale}`}>
+  <figure class="project-card__media">
+    <img src={heroImage} alt={heroAlt} loading="lazy" />
+    <div class="project-card__overlay">
+      <span class="project-card__eyebrow">{category}</span>
+      <h3 class="project-card__title">{title}</h3>
+      <span class="project-card__locale">{locale}</span>
+    </div>
+  </figure>
+</a>
+
+<style>
+.project-card {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: var(--color-cream);
+  overflow: hidden;
+}
+.project-card__media {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  position: relative;
+}
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms var(--ease-out);
+}
+.project-card:hover .project-card__media img {
+  transform: scale(1.04);
+}
+.project-card__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--sp-4);
+  background: linear-gradient(to top, rgba(30, 42, 58, 0.7) 0%, rgba(30, 42, 58, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.project-card__eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.project-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.15;
+}
+.project-card__locale {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--color-cream);
+  opacity: 0.85;
+}
+</style>
