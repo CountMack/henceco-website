@@ -9,7 +9,8 @@
   --color-text-inverse: #F6F3EC;
 
   /* Typography */
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Lora", Georgia, serif;
+  --font-label: "Cinzel", "Trajan Pro", serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
 
   --fs-xs: 0.8125rem;   /* 13 */
@@ -21,7 +22,10 @@
   --fs-2xl: 3.75rem;    /* 60 */
   --fs-3xl: 5rem;       /* 80 */
 
-  --lh-tight: 1.1;
+  --fs-label: 0.8125rem;  /* 13 — Cinzel small-caps */
+  --tracking-label: 0.12em;
+
+  --lh-tight: 1.05;
   --lh-snug: 1.25;
   --lh-normal: 1.55;
 
@@ -38,6 +42,10 @@
   /* Layout */
   --content-max: 1240px;
   --content-narrow: 780px;
+
+  /* Section rhythm */
+  --sp-section: 8rem;    /* 128px default vertical section padding */
+  --sp-section-lg: 10rem; /* 160px for generous breathing */
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
