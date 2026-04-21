@@ -1,0 +1,55 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import DefaultLayout from "../../layouts/DefaultLayout.astro";
+import ProjectHero from "../../components/ProjectHero.astro";
+import CenteredText from "../../components/CenteredText.astro";
+import Gallery from "../../components/Gallery.astro";
+import BeforeAfter from "../../components/BeforeAfter.astro";
+import NavyBreak from "../../components/NavyBreak.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("work");
+  return projects.map(project => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props { project: CollectionEntry<"work"> }
+const { project } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+---
+<DefaultLayout title={`${d.title} — Hence Co.`} description={d.metaDescription ?? d.intro}>
+  <ProjectHero
+    title={d.title}
+    category={d.category}
+    locale={d.locale}
+    year={d.year}
+    scope={d.scope}
+    image={d.heroImage}
+    imageAlt={d.heroAlt}
+  />
+
+  {d.intro && (
+    <CenteredText>
+      <p>{d.intro}</p>
+    </CenteredText>
+  )}
+
+  {!d.intro && (
+    <CenteredText>
+      <Content />
+    </CenteredText>
+  )}
+
+  <Gallery images={d.gallery} />
+
+  {d.beforeAfter && d.beforeAfter.length > 0 && <BeforeAfter pairs={d.beforeAfter} />}
+
+  <NavyBreak
+    eyebrow="Next Steps"
+    title="Begin a project of your own."
+    cta={{ href: "/contact/", label: "Begin a Project" }}
+  />
+</DefaultLayout>
