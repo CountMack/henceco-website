@@ -1,0 +1,51 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import Hero from "../components/Hero.astro";
+import AsymmetricSplit from "../components/AsymmetricSplit.astro";
+import ThreeUpGrid from "../components/ThreeUpGrid.astro";
+import CenteredText from "../components/CenteredText.astro";
+import NavyBreak from "../components/NavyBreak.astro";
+---
+<DefaultLayout
+  title="Relocating to Central NY — Hence Co."
+  description="Renovation partnership for buyers relocating to the Syracuse and DeWitt area."
+>
+  <Hero
+    variant="page"
+    eyebrow="For Relocators"
+    title="A partner on the ground — before you close."
+    subtitle="Moving to Central New York and considering an older home? We can walk the property, scope renovations, and estimate before you're under contract."
+    image="/placeholders/hero.jpg"
+  />
+
+  <CenteredText eyebrow="Why it matters" title="Buying a home you haven't lived in yet">
+    <p>Central New York has beautiful older housing stock — and most of it needs thoughtful updates. Out-of-area buyers often discover the scope only after closing. We help you understand the renovation picture while you still have leverage.</p>
+  </CenteredText>
+
+  <AsymmetricSplit
+    eyebrow="How we help"
+    title="From walk-through to move-in ready"
+    image="/placeholders/about.jpg"
+    imageAlt=""
+  >
+    <p>Pre-purchase walk-throughs, scope-and-budget estimates, phased renovation plans, and turnkey project management. We coordinate with your realtor, inspector, and lender so the renovation picture is part of your buying decision — not an after-the-fact surprise.</p>
+  </AsymmetricSplit>
+
+  <ThreeUpGrid
+    eyebrow="Common questions"
+    title="What relocators ask us first"
+    items={[
+      { title: "Walk-through before closing", body: "We'll meet you (or your realtor) at the property, assess the shell and systems, and flag what we'd recommend renovating and when." },
+      { title: "Phasing over time", body: "Not every project has to happen at once. We design renovations that can be phased — closing-month, six-month, year-two — so budget and life aren't overwhelmed." },
+      { title: "Working remotely", body: "We communicate over video, shared docs, and site visits on your schedule. Most early conversations happen before you've packed a box." },
+    ]}
+  />
+
+  <NavyBreak
+    eyebrow="Start the conversation"
+    title="Tell us about the house you're considering."
+    cta={{ href: "/contact", label: "Schedule a Walk-Through" }}
+  >
+    <p>Send us the listing link and a few notes about timing — we'll be in touch within two business days.</p>
+  </NavyBreak>
+</DefaultLayout>
