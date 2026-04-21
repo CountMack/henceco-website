@@ -11,10 +11,10 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   line-height: var(--lh-tight);
   color: var(--color-ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
 }
 
 h1 { font-size: var(--fs-3xl); }
@@ -42,12 +42,14 @@ p + p { margin-top: var(--sp-2); }
 .btn {
   display: inline-block;
   padding: 0.875rem 1.75rem;
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  letter-spacing: 0.08em;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   transition: background var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
 }
 .btn--primary {
   background: var(--color-ink);
@@ -59,6 +61,20 @@ p + p { margin-top: var(--sp-2); }
   color: var(--color-ink);
 }
 .btn--ghost:hover { background: var(--color-ink); color: var(--color-text-inverse); }
+
+/* Eyebrow — small-caps Cinzel label, gold */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0;
+}
+.eyebrow--ink { color: var(--color-ink); }
+.eyebrow--inverse { color: var(--color-text-inverse); }
 
 /* Reveal on scroll (progressive enhancement) */
 .reveal {
