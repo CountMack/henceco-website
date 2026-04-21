@@ -46,7 +46,7 @@ const rightLinks = [
 
   <div class="site-nav__drawer" aria-hidden="true">
     <ul class="site-nav__drawer-list">
-      {[...leftLinks, ...rightLinks].map(link => (
+      {[...leftLinks, { href: "/about", label: "About" }].map(link => (
         <li><a href={link.href} class="site-nav__drawer-link">{link.label}</a></li>
       ))}
     </ul>
@@ -156,6 +156,23 @@ const rightLinks = [
     const drawer = nav!.querySelector<HTMLElement>(".site-nav__drawer");
     drawer?.setAttribute("aria-hidden", String(open));
   });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav?.dataset.open === "true") {
+      toggle?.click();
+    }
+  });
+
+  const mq = window.matchMedia("(min-width: 901px)");
+  const resetDrawerOnDesktop = (e: MediaQueryListEvent | MediaQueryList) => {
+    if (e.matches && nav?.dataset.open === "true") {
+      nav.dataset.open = "false";
+      toggle?.setAttribute("aria-expanded", "false");
+      const drawer = nav.querySelector<HTMLElement>(".site-nav__drawer");
+      drawer?.setAttribute("aria-hidden", "true");
+    }
+  };
+  mq.addEventListener("change", resetDrawerOnDesktop);
 
   const onScroll = () => {
     nav?.classList.toggle("is-scrolled", window.scrollY > 80);
