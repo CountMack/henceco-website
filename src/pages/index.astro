@@ -1,25 +1,50 @@
 ---
 import DefaultLayout from "../layouts/DefaultLayout.astro";
 import Hero from "../components/Hero.astro";
-import FeaturedWork from "../components/FeaturedWork.astro";
-import ProcessTeaser from "../components/ProcessTeaser.astro";
-import AboutTeaser from "../components/AboutTeaser.astro";
-import CtaBand from "../components/CtaBand.astro";
+import AsymmetricSplit from "../components/AsymmetricSplit.astro";
+import ThreeUpGrid from "../components/ThreeUpGrid.astro";
+import NavyBreak from "../components/NavyBreak.astro";
 
 // Placeholder featured projects — real data in Phase 3
 const featured = [
-  { title: "Manlius Farmhouse", scope: "Whole Home · Manlius, NY", image: "/placeholders/p1.jpg", href: "/work" },
-  { title: "Jamesville Kitchen", scope: "Kitchen · Jamesville, NY", image: "/placeholders/p2.jpg", href: "/work" },
-  { title: "Fayetteville Addition", scope: "Addition · Fayetteville, NY", image: "/placeholders/p3.jpg", href: "/work" },
+  { title: "Manlius Farmhouse", body: "Whole Home · Manlius, NY", image: "/placeholders/p1.jpg", href: "/work" },
+  { title: "Jamesville Kitchen", body: "Kitchen · Jamesville, NY", image: "/placeholders/p2.jpg", href: "/work" },
+  { title: "Fayetteville Addition", body: "Addition · Fayetteville, NY", image: "/placeholders/p3.jpg", href: "/work" },
+];
+
+const phases = [
+  { title: "01 · Concept", body: "We start with listening — your routines, your constraints, the feel you want.", href: "/process" },
+  { title: "02 · Preconstruction", body: "Drawings, selections, and a detailed budget you can trust before we break ground.", href: "/process" },
+  { title: "03 · Construction", body: "One team, one schedule, one point of accountability from demo through punch list.", href: "/process" },
 ];
 ---
 <DefaultLayout title="Hence Co. — Design Build, Since 1998">
   <Hero
+    variant="home"
+    eyebrow="Design / Build / Renew"
     title="Design-build for homes in Central New York."
     subtitle="Thoughtful renovations and additions, delivered under one roof — since 1998."
+    image="/placeholders/hero.jpg"
+    cta={{ href: "/contact", label: "Start a Project" }}
   />
-  <FeaturedWork projects={featured} />
-  <ProcessTeaser />
-  <AboutTeaser />
-  <CtaBand />
+
+  <ThreeUpGrid eyebrow="Featured Work" title="Selected Work" items={featured} />
+
+  <ThreeUpGrid eyebrow="Our Process" title="How we work." items={phases} />
+
+  <AsymmetricSplit
+    eyebrow="About"
+    title="A family of builders, since 1998."
+    image="/placeholders/about.jpg"
+    imageAlt=""
+    cta={{ href: "/about", label: "More about us" }}
+  >
+    <p>For nearly three decades we've helped Central New York families shape homes around how they actually live. Design and build under one roof means fewer surprises, cleaner decisions, and a single team accountable from the first sketch to the last coat of paint.</p>
+  </AsymmetricSplit>
+
+  <NavyBreak
+    eyebrow="Begin"
+    title="Ready to start a project?"
+    cta={{ href: "/contact", label: "Begin a Project" }}
+  />
 </DefaultLayout>
