@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"work">;
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const href = `/work/${project.id}/`;
+---
+<section class="case-study">
+  <div class="case-study__image">
+    <img src={d.heroImage} alt={d.heroAlt} loading="lazy" />
+  </div>
+  <div class="case-study__content">
+    <span class="case-study__eyebrow">Featured Project</span>
+    <h2 class="case-study__title">{d.title}</h2>
+    <p class="case-study__meta">{d.category} · {d.locale}</p>
+    {d.intro && <p class="case-study__intro">{d.intro}</p>}
+    {d.testimonial && (
+      <blockquote class="case-study__quote">
+        <p>&ldquo;{d.testimonial.quote}&rdquo;</p>
+        <cite>— {d.testimonial.attribution}</cite>
+      </blockquote>
+    )}
+    <a class="case-study__cta" href={href}>See the full project <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<style>
+.case-study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-6);
+  padding: var(--sp-section) clamp(var(--sp-4), 8vw, 120px);
+  background: var(--color-bg);
+  align-items: center;
+}
+.case-study__image { aspect-ratio: 4 / 5; overflow: hidden; }
+.case-study__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.case-study__content { display: flex; flex-direction: column; gap: var(--sp-3); max-width: 520px; }
+.case-study__eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.case-study__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--color-ink);
+}
+.case-study__meta {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.case-study__intro {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  color: var(--color-ink);
+  line-height: 1.7;
+  margin: 0;
+}
+.case-study__quote {
+  margin: 0;
+  padding: var(--sp-3) 0 var(--sp-3) var(--sp-3);
+  border-left: 2px solid var(--color-gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lg);
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+.case-study__quote cite {
+  display: block;
+  margin-top: var(--sp-2);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+}
+.case-study__cta {
+  font-family: var(--font-label);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  text-decoration: none;
+  margin-top: var(--sp-2);
+}
+.case-study__cta:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .case-study { grid-template-columns: 1fr; gap: var(--sp-4); }
+}
+</style>
