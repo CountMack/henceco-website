@@ -1,11 +1,10 @@
 ---
 import DefaultLayout from "../layouts/DefaultLayout.astro";
+import CenteredText from "../components/CenteredText.astro";
 ---
 <DefaultLayout title="Page not found — Hence Co.">
-  <section class="container" style="padding: var(--sp-8) var(--sp-3); text-align: center;">
-    <hr class="rule-gold" style="margin: 0 auto;" />
-    <h1 style="margin-top: var(--sp-4);">Not here.</h1>
-    <p style="margin-top: var(--sp-3); color: var(--color-ink-muted);">That page moved or never existed. Try starting from the beginning.</p>
-    <a href="/" class="btn btn--primary" style="margin-top: var(--sp-4);">Home</a>
-  </section>
+  <CenteredText eyebrow="404" title="Not here.">
+    <p>That page moved or never existed. Try starting from the beginning.</p>
+    <p><a href="/" class="btn btn--ghost">Back home</a></p>
+  </CenteredText>
 </DefaultLayout>
