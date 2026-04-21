@@ -1,0 +1,9 @@
+---
+interface Props {
+  tone?: "gold" | "ink" | "inverse";
+  as?: "p" | "span" | "div";
+}
+const { tone = "gold", as: Tag = "p" } = Astro.props;
+const cls = tone === "gold" ? "eyebrow" : `eyebrow eyebrow--${tone}`;
+---
+<Tag class={cls}><slot /></Tag>
