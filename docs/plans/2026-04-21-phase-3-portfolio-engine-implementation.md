@@ -1122,7 +1122,7 @@ const featured = all
 const caseStudyMatches = all.filter(p => p.data.caseStudy);
 if (caseStudyMatches.length > 1) {
   throw new Error(
-    `Multiple projects have caseStudy: true — only one allowed. Found: ${caseStudyMatches.map(p => p.slug).join(", ")}`
+    `Multiple projects have caseStudy: true — only one allowed. Found: ${caseStudyMatches.map(p => p.id).join(", ")}`
   );
 }
 const caseStudy = caseStudyMatches[0];
