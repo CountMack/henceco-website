@@ -3,15 +3,16 @@ import type { CollectionEntry } from "astro:content";
 
 interface Props {
   project: CollectionEntry<"work">;
+  eager?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, eager = false } = Astro.props;
 const { title, category, locale, heroImage, heroAlt } = project.data;
 const href = `/work/${project.slug}/`;
 ---
-<a class="project-card" href={href} aria-label={`${title} — ${locale}`}>
+<a class="project-card" href={href} aria-label={`${title}, ${locale}`}>
   <figure class="project-card__media">
-    <img src={heroImage} alt={heroAlt} loading="lazy" />
+    <img src={heroImage} alt={heroAlt} width="800" height="800" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
     <div class="project-card__overlay">
       <span class="project-card__eyebrow">{category}</span>
       <h3 class="project-card__title">{title}</h3>
@@ -25,8 +26,12 @@ const href = `/work/${project.slug}/`;
   display: block;
   position: relative;
   text-decoration: none;
-  color: var(--color-cream);
+  color: var(--color-text-inverse);
   overflow: hidden;
+}
+.project-card:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
 }
 .project-card__media {
   margin: 0;
@@ -39,10 +44,12 @@ const href = `/work/${project.slug}/`;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 600ms var(--ease-out);
+  transition: transform var(--dur-slow) var(--ease-out);
 }
-.project-card:hover .project-card__media img {
-  transform: scale(1.04);
+@media (hover: hover) {
+  .project-card:hover .project-card__media img {
+    transform: scale(1.04);
+  }
 }
 .project-card__overlay {
   position: absolute;
@@ -70,7 +77,7 @@ const href = `/work/${project.slug}/`;
 .project-card__locale {
   font-family: var(--font-body);
   font-size: var(--fs-sm);
-  color: var(--color-cream);
+  color: var(--color-text-inverse);
   opacity: 0.85;
 }
 </style>

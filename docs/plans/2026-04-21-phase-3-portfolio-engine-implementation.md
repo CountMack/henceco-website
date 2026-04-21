@@ -283,7 +283,7 @@ const href = `/work/${project.slug}/`;
   display: block;
   position: relative;
   text-decoration: none;
-  color: var(--color-cream);
+  color: var(--color-text-inverse);
   overflow: hidden;
 }
 .project-card__media {
@@ -328,7 +328,7 @@ const href = `/work/${project.slug}/`;
 .project-card__locale {
   font-family: var(--font-body);
   font-size: var(--fs-sm);
-  color: var(--color-cream);
+  color: var(--color-text-inverse);
   opacity: 0.85;
 }
 </style>
@@ -669,7 +669,7 @@ const { images } = Astro.props;
 </script>
 
 <style>
-.gallery { padding: var(--sp-section) 0; background: var(--color-cream); }
+.gallery { padding: var(--sp-section) 0; background: var(--color-bg); }
 .gallery__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -726,7 +726,7 @@ const { images } = Astro.props;
   display: block;
 }
 .lightbox__caption {
-  color: var(--color-cream);
+  color: var(--color-text-inverse);
   font-family: var(--font-body);
   font-size: var(--fs-sm);
   opacity: 0.85;
@@ -735,7 +735,7 @@ const { images } = Astro.props;
 .lightbox__close, .lightbox__nav {
   all: unset;
   position: absolute;
-  color: var(--color-cream);
+  color: var(--color-text-inverse);
   font-size: 2rem;
   cursor: pointer;
   padding: var(--sp-2) var(--sp-3);
@@ -816,7 +816,7 @@ const { pairs } = Astro.props;
 </section>
 
 <style>
-.before-after { padding: var(--sp-section) 0; background: var(--color-cream); }
+.before-after { padding: var(--sp-section) 0; background: var(--color-bg); }
 .before-after__heading {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
@@ -1008,7 +1008,7 @@ const href = `/work/${project.slug}/`;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-6);
   padding: var(--sp-section) clamp(var(--sp-4), 8vw, 120px);
-  background: var(--color-cream);
+  background: var(--color-bg);
   align-items: center;
 }
 .case-study__image { aspect-ratio: 4 / 5; overflow: hidden; }
@@ -1186,7 +1186,7 @@ const phases = [
 </DefaultLayout>
 
 <style>
-.featured-strip { padding: var(--sp-section) 0; background: var(--color-cream); }
+.featured-strip { padding: var(--sp-section) 0; background: var(--color-bg); }
 .featured-strip__head { margin-bottom: var(--sp-5); }
 .featured-strip__title {
   margin: var(--sp-2) 0 0;
