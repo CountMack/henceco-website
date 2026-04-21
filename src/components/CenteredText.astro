@@ -1,0 +1,28 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+interface Props {
+  eyebrow?: string;
+  title?: string;
+}
+const { eyebrow, title } = Astro.props;
+---
+<section class="ctext">
+  <div class="container container--narrow ctext__inner">
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    {title && <h2 class="ctext__title">{title}</h2>}
+    <div class="ctext__prose"><slot /></div>
+  </div>
+</section>
+
+<style>
+.ctext { padding: var(--sp-section) 0; }
+.ctext__inner { text-align: center; }
+.ctext__title { margin-top: var(--sp-2); font-size: var(--fs-2xl); }
+.ctext__prose {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-md);
+  color: var(--color-ink-muted);
+  max-width: 56ch; margin-inline: auto;
+}
+.ctext__prose p + p { margin-top: var(--sp-3); }
+</style>
