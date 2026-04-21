@@ -22,7 +22,9 @@ const work = defineCollection({
     })).min(1),
     beforeAfter: z.array(z.object({
       before: workImage,
+      beforeAlt: z.string(),
       after: workImage,
+      afterAlt: z.string(),
       caption: z.string().optional(),
     })).optional(),
     testimonial: z.object({

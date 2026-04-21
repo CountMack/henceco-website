@@ -48,7 +48,9 @@ const work = defineCollection({
     })).min(1),
     beforeAfter: z.array(z.object({
       before: workImage,
+      beforeAlt: z.string(),
       after: workImage,
+      afterAlt: z.string(),
       caption: z.string().optional(),
     })).optional(),
     testimonial: z.object({
@@ -780,7 +782,9 @@ Conditional section, rendered only when a project has a `beforeAfter` array. See
 ---
 interface Pair {
   before: string;
+  beforeAlt: string;
   after: string;
+  afterAlt: string;
   caption?: string;
 }
 
@@ -798,11 +802,11 @@ const { pairs } = Astro.props;
         <li class="before-after__pair">
           <figure class="before-after__side">
             <span class="before-after__label">Before</span>
-            <img src={pair.before} alt={`Before — ${pair.caption ?? ""}`} loading="lazy" />
+            <img src={pair.before} alt={pair.beforeAlt} loading="lazy" />
           </figure>
           <figure class="before-after__side">
             <span class="before-after__label">After</span>
-            <img src={pair.after} alt={`After — ${pair.caption ?? ""}`} loading="lazy" />
+            <img src={pair.after} alt={pair.afterAlt} loading="lazy" />
           </figure>
           {pair.caption && <p class="before-after__caption">{pair.caption}</p>}
         </li>
