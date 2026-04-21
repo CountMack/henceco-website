@@ -1,21 +1,36 @@
 ---
+import { getCollection } from "astro:content";
 import DefaultLayout from "../layouts/DefaultLayout.astro";
 import Hero from "../components/Hero.astro";
 import AsymmetricSplit from "../components/AsymmetricSplit.astro";
 import ThreeUpGrid from "../components/ThreeUpGrid.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import FeaturedCaseStudy from "../components/FeaturedCaseStudy.astro";
+import Eyebrow from "../components/Eyebrow.astro";
 import NavyBreak from "../components/NavyBreak.astro";
 
-// Placeholder featured projects — real data in Phase 3
-const featured = [
-  { title: "Manlius Farmhouse", body: "Whole Home · Manlius, NY", image: "/placeholders/p1.jpg", href: "/work" },
-  { title: "Jamesville Kitchen", body: "Kitchen · Jamesville, NY", image: "/placeholders/p2.jpg", href: "/work" },
-  { title: "Fayetteville Addition", body: "Addition · Fayetteville, NY", image: "/placeholders/p3.jpg", href: "/work" },
-];
+const all = await getCollection("work");
+const featured = all
+  .filter(p => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const caseStudyMatches = all.filter(p => p.data.caseStudy);
+if (caseStudyMatches.length > 1) {
+  throw new Error(
+    `Multiple projects have caseStudy: true — only one allowed. Found: ${caseStudyMatches.map(p => p.id).join(", ")}`
+  );
+}
+const caseStudy = caseStudyMatches[0];
+
+if (featured.length < 3 || featured.length > 6) {
+  console.warn(`[build] featured: true count is ${featured.length}; target is 3\u20136.`);
+}
 
 const phases = [
-  { title: "01 · Concept", body: "We start with listening — your routines, your constraints, the feel you want.", href: "/process" },
-  { title: "02 · Preconstruction", body: "Drawings, selections, and a detailed budget you can trust before we break ground.", href: "/process" },
-  { title: "03 · Construction", body: "One team, one schedule, one point of accountability from demo through punch list.", href: "/process" },
+  { title: "01 \u00b7 Concept", body: "We start with listening \u2014 your routines, your constraints, the feel you want.", href: "/process" },
+  { title: "02 \u00b7 Preconstruction", body: "Drawings, selections, and a detailed budget you can trust before we break ground.", href: "/process" },
+  { title: "03 \u00b7 Construction", body: "One team, one schedule, one point of accountability from demo through punch list.", href: "/process" },
 ];
 ---
 <DefaultLayout title="Hence Co. — Design Build, Since 1998">
@@ -28,7 +43,24 @@ const phases = [
     cta={{ href: "/contact", label: "Start a Project" }}
   />
 
-  <ThreeUpGrid eyebrow="Featured Work" title="Selected Work" items={featured} />
+  <section class="featured-strip">
+    <div class="container">
+      <header class="featured-strip__head">
+        <Eyebrow>Selected Work</Eyebrow>
+        <h2 class="featured-strip__title">Recent projects.</h2>
+      </header>
+      <ul class="featured-strip__grid">
+        {featured.map(project => (
+          <li><ProjectCard project={project} /></li>
+        ))}
+      </ul>
+      <p class="featured-strip__more">
+        <a href="/work/">See all work &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  {caseStudy && <FeaturedCaseStudy project={caseStudy} />}
 
   <ThreeUpGrid eyebrow="Our Process" title="How we work." items={phases} />
 
@@ -48,3 +80,39 @@ const phases = [
     cta={{ href: "/contact", label: "Begin a Project" }}
   />
 </DefaultLayout>
+
+<style>
+.featured-strip { padding: var(--sp-section) 0; background: var(--color-bg); }
+.featured-strip__head { margin-bottom: var(--sp-5); }
+.featured-strip__title {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+}
+.featured-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.featured-strip__more { margin: var(--sp-5) 0 0; text-align: right; }
+.featured-strip__more a {
+  font-family: var(--font-label);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  text-decoration: none;
+}
+.featured-strip__more a:hover { text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .featured-strip__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .featured-strip__grid { grid-template-columns: 1fr; }
+}
+</style>
