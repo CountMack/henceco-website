@@ -1,0 +1,63 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+interface Item {
+  title: string;
+  body?: string;
+  href?: string;
+  image?: string;
+  imageAlt?: string;
+}
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  items: Item[];
+}
+const { eyebrow, title, items } = Astro.props;
+---
+<section class="three-up">
+  <div class="container">
+    {(eyebrow || title) && (
+      <header class="three-up__head">
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+        {title && <h2 class="three-up__title">{title}</h2>}
+      </header>
+    )}
+    <ul class="three-up__grid">
+      {items.map(item => (
+        <li class="three-up__card">
+          {item.image && (
+            <figure class="three-up__media">
+              <img src={item.image} alt={item.imageAlt ?? ""} loading="lazy" />
+            </figure>
+          )}
+          <h3 class="three-up__card-title">
+            {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+          </h3>
+          {item.body && <p class="three-up__body">{item.body}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.three-up { padding: var(--sp-section) 0; }
+.three-up__head { margin-bottom: var(--sp-5); }
+.three-up__title { margin-top: var(--sp-2); font-size: var(--fs-2xl); }
+.three-up__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4); list-style: none; padding: 0;
+}
+.three-up__card { display: flex; flex-direction: column; gap: var(--sp-2); }
+.three-up__media img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;
+}
+.three-up__card-title { font-size: var(--fs-lg); margin-top: var(--sp-2); }
+.three-up__card-title a { color: inherit; transition: color var(--dur-fast) var(--ease-out); }
+.three-up__card-title a:hover { color: var(--color-gold); }
+.three-up__body { color: var(--color-ink-muted); font-size: var(--fs-base); }
+
+@media (max-width: 900px) {
+  .three-up__grid { grid-template-columns: 1fr; gap: var(--sp-5); }
+}
+</style>
