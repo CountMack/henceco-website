@@ -9,3 +9,11 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/
+
+# Brand source / reference files (keep local, don't commit)
+/*.pdf
+/*.docx
+/logo.png
+/logo.jpg
+/logo.svg
+/exisitng logo.png
