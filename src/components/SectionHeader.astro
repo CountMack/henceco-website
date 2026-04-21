@@ -1,0 +1,29 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: "left" | "center";
+  tone?: "gold" | "ink" | "inverse";
+}
+const { eyebrow, title, lead, align = "left", tone = "gold" } = Astro.props;
+---
+<header class:list={["section-header", `section-header--${align}`]}>
+  {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
+  <h2 class="section-header__title">{title}</h2>
+  {lead && <p class="section-header__lead">{lead}</p>}
+</header>
+
+<style>
+.section-header { max-width: 760px; }
+.section-header--center { margin-inline: auto; text-align: center; }
+.section-header__title { margin-top: var(--sp-2); }
+.section-header__lead {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-md);
+  color: var(--color-ink-muted);
+  max-width: 56ch;
+}
+.section-header--center .section-header__lead { margin-inline: auto; }
+</style>
