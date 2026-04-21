@@ -1,27 +1,28 @@
 ---
 import DefaultLayout from "../layouts/DefaultLayout.astro";
 import Hero from "../components/Hero.astro";
+import ThreeUpGrid from "../components/ThreeUpGrid.astro";
+import NavyBreak from "../components/NavyBreak.astro";
 import FAQ from "../components/FAQ.astro";
-import CtaBand from "../components/CtaBand.astro";
 
 const phases = [
   {
-    num: "01",
-    name: "Concept",
+    title: "01 — Concept",
     body: "We begin with conversation — understanding how you live, what's working, what isn't, and what you want more of. Early sketches, rough budgets, and feasibility checks give shape to the idea before we commit to drawings.",
     image: "/placeholders/phase1.jpg",
+    imageAlt: "Concept phase",
   },
   {
-    num: "02",
-    name: "Preconstruction",
+    title: "02 — Preconstruction",
     body: "Detailed drawings, material selections, and trade pricing come together into a contract you can trust. We work through every decision before crews show up, so surprises in the field are rare and minor.",
     image: "/placeholders/phase2.jpg",
+    imageAlt: "Preconstruction phase",
   },
   {
-    num: "03",
-    name: "Construction",
+    title: "03 — Construction",
     body: "One superintendent, one schedule, one point of accountability. Weekly updates, clean sites, and the same team start to finish. We're not done until the punch list is done.",
     image: "/placeholders/phase3.jpg",
+    imageAlt: "Construction phase",
   },
 ];
 
@@ -34,49 +35,27 @@ const faqs = [
 ---
 <DefaultLayout title="Our Process — Hence Co.">
   <Hero
+    variant="page"
+    eyebrow="Our Process"
     title="A clear path from idea to home."
     subtitle="Three phases, one team, no surprises."
     image="/placeholders/hero-process.jpg"
   />
-  {phases.map((phase, i) => (
-    <section class={`phase ${i % 2 ? "phase--reverse" : ""}`}>
-      <div class="container phase__grid">
-        <div class="phase__copy reveal">
-          <span class="phase__num">{phase.num}</span>
-          <h2>{phase.name}</h2>
-          <p>{phase.body}</p>
-        </div>
-        <div class="phase__img reveal" style={`background-image: url('${phase.image}');`}></div>
-      </div>
-    </section>
-  ))}
+
+  <ThreeUpGrid
+    eyebrow="Three phases"
+    title="How we work."
+    items={phases}
+  />
+
   <section class="container container--narrow" style="padding: var(--sp-7) var(--sp-3);">
     <hr class="rule-gold" />
     <h2 style="margin-top: var(--sp-3); margin-bottom: var(--sp-4);">Questions we hear often.</h2>
     <FAQ items={faqs} />
   </section>
-  <CtaBand />
-</DefaultLayout>
 
-<style>
-.phase { padding: var(--sp-7) 0; }
-.phase:nth-child(even) { background: var(--color-stone); }
-.phase__grid {
-  display: grid; gap: var(--sp-5);
-  grid-template-columns: 1fr 1fr; align-items: center;
-}
-.phase--reverse .phase__grid > :first-child { order: 2; }
-.phase__num {
-  font-family: var(--font-display); font-size: var(--fs-lg);
-  color: var(--color-gold); letter-spacing: 0.08em;
-}
-.phase__copy h2 { margin: var(--sp-1) 0 var(--sp-3); }
-.phase__img {
-  aspect-ratio: 4/3; background-size: cover; background-position: center;
-  background-color: var(--color-stone);
-}
-@media (max-width: 800px) {
-  .phase__grid { grid-template-columns: 1fr; }
-  .phase--reverse .phase__grid > :first-child { order: 0; }
-}
-</style>
+  <NavyBreak
+    title="Ready to start your project?"
+    cta={{ href: "/contact/", label: "Start a conversation" }}
+  />
+</DefaultLayout>
