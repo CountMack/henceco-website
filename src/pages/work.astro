@@ -1,21 +1,27 @@
 ---
+import { getCollection } from "astro:content";
 import DefaultLayout from "../layouts/DefaultLayout.astro";
 import Hero from "../components/Hero.astro";
 import CenteredText from "../components/CenteredText.astro";
+import WorkGrid from "../components/WorkGrid.astro";
 import NavyBreak from "../components/NavyBreak.astro";
+
+const projects = await getCollection("work");
 ---
 <DefaultLayout title="Work — Hence Co.">
   <Hero
     variant="page"
     eyebrow="Selected Work"
     title="Selected work."
-    subtitle="Project case studies coming with Phase 3."
+    subtitle="Renovations, additions, and whole-home rebuilds across Central New York."
     image="/placeholders/hero-work.jpg"
   />
 
   <CenteredText>
-    <p>Our full portfolio publishes shortly. In the meantime, tell us about yours.</p>
+    <p>A small, intentional portfolio — every project a collaboration between client, designer, and builder.</p>
   </CenteredText>
+
+  <WorkGrid projects={projects} />
 
   <NavyBreak
     title="Begin a Project"
