@@ -1,0 +1,81 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  locale: string;
+  year: number;
+  scope?: string;
+  image: string;
+  imageAlt: string;
+}
+
+const { title, category, locale, year, scope, image, imageAlt } = Astro.props;
+const metaParts = [locale, String(year)];
+if (scope) metaParts.push(scope);
+---
+<section class="project-hero">
+  <div class="project-hero__image">
+    <img src={image} alt={imageAlt} fetchpriority="high" />
+  </div>
+  <div class="project-hero__panel">
+    <span class="project-hero__eyebrow">{category}</span>
+    <h1 class="project-hero__title">{title}</h1>
+    <p class="project-hero__meta">{metaParts.join(" · ")}</p>
+  </div>
+</section>
+
+<style>
+.project-hero {
+  position: relative;
+  height: 60vh;
+  min-height: 420px;
+  overflow: hidden;
+}
+.project-hero__image { position: absolute; inset: 0; }
+.project-hero__image img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.project-hero__panel {
+  position: absolute;
+  left: clamp(var(--sp-4), 8vw, 120px);
+  bottom: clamp(var(--sp-4), 6vw, 64px);
+  max-width: 560px;
+  padding: var(--sp-5) var(--sp-5);
+  background: rgba(246, 243, 236, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.project-hero__eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.project-hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-ink);
+  margin: 0;
+}
+.project-hero__meta {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .project-hero__panel {
+    left: var(--sp-3);
+    right: var(--sp-3);
+    bottom: var(--sp-3);
+    padding: var(--sp-4);
+  }
+}
+</style>
