@@ -8,7 +8,7 @@ interface Props {
 
 const { project, eager = false } = Astro.props;
 const { title, category, locale, heroImage, heroAlt } = project.data;
-const href = `/work/${project.slug}/`;
+const href = `/work/${project.id}/`;
 ---
 <a class="project-card" href={href} aria-label={`${title}, ${locale}`}>
   <figure class="project-card__media">
