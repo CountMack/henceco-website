@@ -1,0 +1,73 @@
+---
+interface Pair {
+  before: string;
+  beforeAlt: string;
+  after: string;
+  afterAlt: string;
+  caption?: string;
+}
+
+interface Props {
+  pairs: Pair[];
+}
+
+const { pairs } = Astro.props;
+---
+<section class="before-after">
+  <div class="container">
+    <h2 class="before-after__heading">Before &amp; After</h2>
+    <ul class="before-after__list">
+      {pairs.map(pair => (
+        <li class="before-after__pair">
+          <figure class="before-after__side">
+            <span class="before-after__label">Before</span>
+            <img src={pair.before} alt={pair.beforeAlt} loading="lazy" />
+          </figure>
+          <figure class="before-after__side">
+            <span class="before-after__label">After</span>
+            <img src={pair.after} alt={pair.afterAlt} loading="lazy" />
+          </figure>
+          {pair.caption && <p class="before-after__caption">{pair.caption}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.before-after { padding: var(--sp-section) 0; background: var(--color-bg); }
+.before-after__heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  text-align: center;
+  margin: 0 0 var(--sp-5);
+}
+.before-after__list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-6); }
+.before-after__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+.before-after__side { margin: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.before-after__side img { width: 100%; height: auto; display: block; }
+.before-after__label {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.before-after__caption {
+  grid-column: 1 / -1;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+  text-align: center;
+  margin: var(--sp-2) 0 0;
+}
+
+@media (max-width: 700px) {
+  .before-after__pair { grid-template-columns: 1fr; }
+}
+</style>
