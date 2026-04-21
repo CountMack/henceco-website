@@ -24,7 +24,7 @@ const rightLinks = [
     </ul>
 
     <a href="/" class="site-nav__brand" aria-label="Hence Co. home">
-      <img src="/logo.png" alt="Hence Co." width="180" height="56" />
+      <img src="/logo.png" alt="Hence Co." width="360" height="112" />
     </a>
 
     <ul class="site-nav__group site-nav__group--right">
@@ -68,7 +68,7 @@ const rightLinks = [
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--sp-4);
-  min-height: 88px;
+  min-height: 144px;
 }
 .site-nav__group {
   display: flex; align-items: center; gap: var(--sp-4);
@@ -77,10 +77,10 @@ const rightLinks = [
 .site-nav__group--left { justify-content: flex-end; }
 .site-nav__group--right { justify-content: flex-start; }
 .site-nav__brand img {
-  height: 56px; width: auto; display: block;
+  height: 112px; width: auto; display: block;
   transition: height var(--dur-fast) var(--ease-out);
 }
-.site-nav.is-scrolled .site-nav__brand img { height: 44px; }
+.site-nav.is-scrolled .site-nav__brand img { height: 80px; }
 
 .site-nav__link {
   font-family: var(--font-label);
@@ -106,7 +106,7 @@ const rightLinks = [
 .site-nav__drawer { display: none; }
 
 @media (max-width: 900px) {
-  .site-nav__inner { grid-template-columns: 1fr auto 1fr; min-height: 72px; }
+  .site-nav__inner { grid-template-columns: 1fr auto 1fr; min-height: 104px; }
   .site-nav__group { display: none; }
   .site-nav__toggle {
     display: flex; flex-direction: column; gap: 4px;
@@ -115,7 +115,7 @@ const rightLinks = [
   .site-nav__toggle span {
     display: block; width: 22px; height: 2px; background: var(--color-ink);
   }
-  .site-nav__brand img { height: 44px; }
+  .site-nav__brand img { height: 76px; }
 
   .site-nav__drawer {
     position: fixed; top: 72px; right: 0; bottom: 0;
