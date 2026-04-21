@@ -1,0 +1,46 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+interface Props {
+  eyebrow?: string;
+  title: string;
+  cta?: { href: string; label: string };
+}
+const { eyebrow, title, cta } = Astro.props;
+---
+<section class="navy-break">
+  <div class="container container--narrow navy-break__inner">
+    {eyebrow && <Eyebrow tone="inverse">{eyebrow}</Eyebrow>}
+    <h2 class="navy-break__title">{title}</h2>
+    <div class="navy-break__body"><slot /></div>
+    {cta && <a href={cta.href} class="btn navy-break__cta">{cta.label}</a>}
+  </div>
+</section>
+
+<style>
+.navy-break {
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+  padding: var(--sp-section-lg) 0;
+}
+.navy-break__inner { text-align: center; }
+.navy-break__title {
+  color: var(--color-text-inverse);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-2xl);
+}
+.navy-break__body {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-md);
+  color: color-mix(in srgb, var(--color-text-inverse) 78%, transparent);
+  max-width: 56ch; margin-inline: auto;
+}
+.navy-break__cta {
+  margin-top: var(--sp-5);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+}
+.navy-break__cta:hover {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+</style>
